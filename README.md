@@ -558,26 +558,7 @@ Développé dans le cadre d'un portfolio de démonstration de compétences en:
 - Systèmes de prévision
 - Data engineering
 
-## 🙏 Remerciements
-
-- Inspiration des best practices de trésorerie d'entreprise
-- Communauté open-source pour outils et frameworks
-- Ressources académiques sur prévision financière
-
----
-
-## 📞 Contact & Support
-
-- **Documentation** : Consultez le [Wiki](https://github.com/votre-username/cash-flow-forecast/wiki)
-- **Issues** : Rapportez les bugs via [GitHub Issues](https://github.com/votre-username/cash-flow-forecast/issues)
-- **Discussions** : Participez aux [Discussions](https://github.com/votre-username/cash-flow-forecast/discussions)
-
----
-
 <div align="center">
-
-**⭐ Si ce projet vous a été utile, n'hésitez pas à lui donner une étoile ! ⭐**
-
-Made with ❤️ and ☕
+Made with ❤️ and ☕ - Jean Narivelo
 
 </div>
