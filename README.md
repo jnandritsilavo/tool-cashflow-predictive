@@ -396,7 +396,7 @@ Standards: documented code, unit tests for new features, SQL naming and indentat
 
 ## License
 
-Released under the MIT license.
+Released under the MIT license. See [LICENSE](LICENSE).
 
 ## Author
 
