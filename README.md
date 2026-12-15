@@ -104,7 +104,7 @@ Planned three-layer architecture:
 
 ## Database
 
-The data model has 12 main tables in four domains.
+The data model has 11 main tables in four domains.
 
 **Reference data**
 
