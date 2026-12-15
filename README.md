@@ -1,304 +1,230 @@
-# 💰 Cash Flow Forecast - Outil de Prévision de Trésorerie Intelligent
+# Cash Flow Forecast
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Database](https://img.shields.io/badge/Database-MySQL%20%7C%20PostgreSQL%20%7C%20SQL%20Server-orange)](.)
-[![Status](https://img.shields.io/badge/Status-Concept-yellow)](.)
+A predictive cash flow forecasting system based on the real payment behavior of customers and suppliers.
 
-## 📋 Table des Matières
+## About
 
-- [À Propos](#à-propos)
-- [Problématique](#problématique)
-- [Solution](#solution)
-- [Fonctionnalités](#fonctionnalités)
+Cash Flow Forecast is a database-centered forecasting system. It analyzes behavioral patterns of customers and suppliers to produce accurate and actionable financial forecasts.
+
+Unlike traditional tools that rely on linear projections, it takes into account:
+
+- the actual payment history of each third party,
+- seasonal variations detected automatically,
+- trends in behavior over time,
+- personalized reliability scores.
+
+The project was built as a portfolio demonstration of skills in complex database modeling, time-series analysis, forecasting system architecture and scoring algorithm design. Its current status is a concept: the data model and SQL scripts are complete, and the application layers are planned.
+
+## Contents
+
+- [The problem](#the-problem)
+- [The approach](#the-approach)
+- [Features](#features)
 - [Architecture](#architecture)
-- [Base de Données](#base-de-données)
+- [Database](#database)
 - [Installation](#installation)
-- [Utilisation](#utilisation)
-- [Méthodologie d'Analyse](#méthodologie-danalyse)
+- [Usage](#usage)
+- [Analysis methodology](#analysis-methodology)
 - [Roadmap](#roadmap)
-- [Contribution](#contribution)
+- [Contributing](#contributing)
 - [License](#license)
 
-## 🎯 À Propos
+## The problem
 
-**Cash Flow Forecast** est un système intelligent de prévision de trésorerie qui s'appuie sur l'analyse des patterns comportementaux des clients et fournisseurs pour générer des prévisions financières précises et actionnables.
+Small and growing businesses face recurring cash management challenges:
 
-Contrairement aux outils traditionnels qui se contentent de projections linéaires, notre solution intègre:
-- L'historique de paiement réel de chaque tiers
-- Les variations saisonnières détectées automatiquement
-- Les tendances d'évolution comportementale
-- Des scores de fiabilité personnalisés
+- **Inaccurate forecasts**: linear projections ignore real payment delays.
+- **Unexpected overdrafts**: little visibility on short-term liquidity risk.
+- **Time lost**: manual analysis is slow and error-prone.
+- **Siloed data**: information is scattered across accounting, banking and invoicing.
 
-### 🎓 Contexte du Projet
+The consequences are high bank costs, sub-optimal treasury decisions, weaker negotiating positions with banks and missed investment opportunities.
 
-Ce projet a été développé comme une démonstration de compétences en:
-- Modélisation de bases de données complexes
-- Analyse de séries temporelles
-- Architecture de systèmes de prévision
-- Conception d'algorithmes de scoring
+## The approach
 
-## 🔍 Problématique
+The solution works in four steps:
 
-Les PME et entreprises en croissance font face à des défis majeurs dans la gestion de leur trésorerie:
+1. **Collect**: aggregate transaction data.
+2. **Analyze**: detect behavioral patterns.
+3. **Forecast**: build predictive models.
+4. **Act**: raise alerts and recommendations.
 
-### Défis Identifiés
-1. **Prévisions inexactes** : Les projections linéaires ignorent la réalité des délais de paiement
-2. **Découverts imprévus** : Manque de visibilité sur les risques de liquidité à court terme
-3. **Temps consommé** : Analyses manuelles chronophages et sujettes à erreurs
-4. **Données cloisonnées** : Informations dispersées entre comptabilité, banques et facturation
+| | Traditional method | Cash Flow Forecast |
+|---|---|---|
+| Basis | Contractual due dates | Actual historical behavior |
+| Granularity | Global | Per customer and supplier |
+| Seasonality | Manual | Automatic detection |
+| Scenarios | One | Several (optimistic, realistic, pessimistic) |
+| Confidence | Not measured | Confidence score from 0 to 100% |
+| Adjustments | Difficult | Dedicated interface |
 
-### Impact Business
-- Coûts bancaires élevés (agios, découverts)
-- Décisions de trésorerie sous-optimales
-- Difficulté à négocier avec les banques
-- Opportunités d'investissement manquées
+## Features
 
-## 💡 Solution
+### Data management
 
-### Approche Innovante
+- Automated import from accounting systems (API, CSV, Excel).
+- Smart transaction categorization and automatic bank reconciliation.
+- Multi-company and multi-currency support.
 
-Notre solution utilise une approche en 4 étapes:
+### Pattern analysis
 
-```
-1. COLLECTE           2. ANALYSE          3. PRÉVISION        4. ACTION
-   ↓                     ↓                   ↓                  ↓
-Agrégation des    → Détection de      → Modélisation     → Alertes et
-données trans.      patterns comp.      prédictive         recommandations
-```
+- Behavioral profiles: average payment delay per third party.
+- Seasonality detection: recurring cycles identified automatically.
+- Reliability score from 0 to 1 measuring predictability.
+- Trend analysis over time.
 
-### Différenciateurs Clés
+### Forecasting
 
-| Caractéristique | Méthode Traditionnelle | Cash Flow Forecast |
-|----------------|------------------------|-------------------|
-| **Base de calcul** | Échéances contractuelles | Comportement historique réel |
-| **Granularité** | Globale | Par client/fournisseur |
-| **Saisonnalité** | Manuelle | Détection automatique |
-| **Scénarios** | Unique | Multiple (optimiste/réaliste/pessimiste) |
-| **Confiance** | Non mesurée | Score de confiance 0-100% |
-| **Ajustements** | Difficiles | Interface dédiée |
+- Multi-horizon projections: 30, 60 and 90 days.
+- Optimistic, realistic and pessimistic scenarios.
+- Global or per-segment view.
+- Manual overrides for exceptional events.
+- Confidence level for each forecast.
 
-## ✨ Fonctionnalités
+### Alerts
 
-### 🔄 Gestion des Données
-- **Import automatisé** depuis systèmes comptables (API/CSV/Excel)
-- **Catégorisation intelligente** des transactions
-- **Réconciliation bancaire** automatique
-- **Support multi-entreprises** et multi-devises
+- Cash thresholds: notification when an overdraft is likely.
+- Reminders for large upcoming payments.
+- Anomaly detection and scheduled reports.
 
-### 📊 Analyse de Patterns
-- **Profils comportementaux** : délais de paiement moyens par tiers
-- **Détection de saisonnalité** : cycles récurrents automatiquement identifiés
-- **Scoring de fiabilité** : évaluation 0-1 de la prévisibilité
-- **Analyse de tendances** : évolution dans le temps
+### Dashboard
 
-### 🔮 Prévisions Avancées
-- **Projections multi-horizons** : 30/60/90 jours
-- **Scénarios multiples** : optimiste, réaliste, pessimiste
-- **Granularité variable** : vue globale ou par segment
-- **Ajustements manuels** : override pour événements exceptionnels
-- **Taux de confiance** : indicateur de fiabilité par prévision
+- Projected balance curve.
+- Financial KPIs: DSO, DPO and liquidity ratios.
+- Forecast versus actual accuracy tracking.
+- Drill-down to detail.
 
-### 🚨 Alertes Intelligentes
-- **Seuils de trésorerie** : notification si risque de découvert
-- **Rappels d'échéances** : paiements importants à venir
-- **Détection d'anomalies** : comportements inhabituels
-- **Rapports programmés** : synthèses automatiques
+## Architecture
 
-### 📈 Tableau de Bord
-- **Courbe de trésorerie** : visualisation du solde projeté
-- **KPIs financiers** : DSO, DPO, ratios de liquidité
-- **Comparaison réel/prévu** : suivi de précision
-- **Drill-down** : navigation vers le détail
+Planned three-layer architecture:
 
-## 🏗️ Architecture
+- **Presentation layer**: interactive dashboard (React or Vue.js), charts (Chart.js or D3.js), PDF and Excel exports.
+- **Application layer**: REST API (Node.js, Python or C#), pattern analysis engine, forecasting algorithms and alert system.
+- **Data layer**: MySQL, PostgreSQL or SQL Server, an optimized relational model, analytical views and performance indexes.
 
-### Stack Technique
+## Database
 
-```
-┌─────────────────────────────────────────────┐
-│           PRÉSENTATION LAYER                │
-│  • Dashboard interactif (React/Vue.js)      │
-│  • Graphiques (Chart.js/D3.js)             │
-│  • Exports (PDF/Excel)                      │
-└─────────────────┬───────────────────────────┘
-                  │
-┌─────────────────▼───────────────────────────┐
-│          APPLICATION LAYER                  │
-│  • API REST (Node.js/Python/C#)            │
-│  • Moteur d'analyse de patterns            │
-│  • Algorithmes de prévision                │
-│  • Système d'alertes                       │
-└─────────────────┬───────────────────────────┘
-                  │
-┌─────────────────▼───────────────────────────┐
-│            DATA LAYER                       │
-│  • MySQL / PostgreSQL / SQL Server          │
-│  • Modèle relationnel optimisé             │
-│  • Vues analytiques                        │
-│  • Index de performance                    │
-└─────────────────────────────────────────────┘
-```
+The data model has 12 main tables in four domains.
 
-### Flux de Données
+**Reference data**
 
-```mermaid
-graph LR
-    A[Systèmes Source] -->|Import| B[Transactions]
-    B --> C[Analyse Patterns]
-    C --> D[Calcul Prévisions]
-    D --> E[Génération Alertes]
-    E --> F[Dashboard]
-    F -->|Ajustements| D
-```
+- `users`: system users
+- `companies`: managed companies
+- `bank_accounts`: bank accounts
+- `categories`: cash flow categories
 
-## 🗄️ Base de Données
+**Transactions**
 
-### Schéma Entité-Association
+- `third_parties`: customers and suppliers
+- `invoices`: issued and received invoices
+- `transactions`: bank movements
 
-Le modèle de données comprend 12 tables principales organisées autour de 4 domaines:
+**Analysis**
 
-#### 1️⃣ **Référentiel** (4 tables)
-- `users` : Utilisateurs du système
-- `companies` : Entreprises gérées
-- `bank_accounts` : Comptes bancaires
-- `categories` : Catégorisation des flux
+- `payment_behavior_patterns`: detected patterns
 
-#### 2️⃣ **Transactions** (3 tables)
-- `third_parties` : Clients et fournisseurs
-- `invoices` : Factures émises/reçues
-- `transactions` : Mouvements bancaires
+**Forecasts**
 
-#### 3️⃣ **Analyse** (1 table)
-- `payment_behavior_patterns` : Patterns détectés
+- `forecasts`: generated forecasts
+- `forecast_adjustments`: manual adjustments
+- `alerts`: alerts and notifications
 
-#### 4️⃣ **Prévisions** (4 tables)
-- `forecasts` : Prévisions générées
-- `forecast_adjustments` : Ajustements manuels
-- `alerts` : Alertes et notifications
+Design notes:
 
-### Points Clés du Modèle
+- **Performance**: indexes on transaction dates and due dates, composite indexes for analytical queries, optional partitioning by period.
+- **Integrity**: foreign keys with ON DELETE actions, CHECK constraints on enumerations, UNIQUE constraints to avoid duplicates.
+- **Flexibility**: multi-currency support, hierarchical categories, extensible patterns.
 
-**Optimisations**:
-- Index sur dates de transaction et échéances
-- Index composites pour requêtes analytiques
-- Partitionnement possible par période
+### SQL scripts
 
-**Intégrité**:
-- Clés étrangères avec actions ON DELETE
-- Contraintes CHECK sur énumérations
-- Contraintes UNIQUE pour éviter doublons
+| Engine | Script |
+|---|---|
+| MySQL | `cash_flow_forecast_mysql.sql` |
+| PostgreSQL | `cash_flow_forecast_postgresql.sql` |
+| SQL Server | `cash_flow_forecast_sqlserver.sql` |
 
-**Flexibilité**:
-- Support multi-devises
-- Catégories hiérarchiques
-- Patterns extensibles
+Each script creates the tables, constraints and indexes, audit triggers and useful analytical views, and loads sample data.
 
-### Scripts SQL Disponibles
+## Installation
 
-Trois scripts complets sont fournis pour différents SGBD:
+### Requirements
 
-- **MySQL** : `cash_flow_forecast_mysql.sql`
-- **PostgreSQL** : `cash_flow_forecast_postgresql.sql`
-- **SQL Server** : `cash_flow_forecast_sqlserver.sql`
+- MySQL 8.0+, PostgreSQL 13+ or SQL Server 2019+
+- A database client (MySQL Workbench, pgAdmin or SSMS)
+- Git
 
-Chaque script inclut:
-- Création complète des tables
-- Contraintes et index
-- Triggers pour audit
-- Vues analytiques utiles
-- Données d'exemple
+### Steps
 
-## 🚀 Installation
-
-### Prérequis
-
-- Serveur de base de données (MySQL 8.0+ / PostgreSQL 13+ / SQL Server 2019+)
-- Outil de gestion DB (MySQL Workbench / pgAdmin / SSMS)
-- Client git
-
-### Étapes d'Installation
-
-#### 1. Cloner le Repository
+1. Clone the repository.
 
 ```bash
-git clone https://github.com/votre-username/cash-flow-forecast.git
-cd cash-flow-forecast
+git clone https://github.com/jnandritsilavo/tool-cashflow-predictive.git
+cd tool-cashflow-predictive
 ```
 
-#### 2. Créer la Base de Données
+2. Create the database with the script for your engine.
 
-**Pour MySQL:**
 ```bash
-mysql -u root -p < scripts/cash_flow_forecast_mysql.sql
+# MySQL
+mysql -u root -p < cash_flow_forecast_mysql.sql
+
+# PostgreSQL
+psql -U postgres -f cash_flow_forecast_postgresql.sql
+
+# SQL Server
+sqlcmd -S localhost -i cash_flow_forecast_sqlserver.sql
 ```
 
-**Pour PostgreSQL:**
-```bash
-psql -U postgres -f scripts/cash_flow_forecast_postgresql.sql
-```
-
-**Pour SQL Server:**
-```bash
-sqlcmd -S localhost -i scripts/cash_flow_forecast_sqlserver.sql
-```
-
-#### 3. Vérifier l'Installation
-
-Exécutez les requêtes de test:
+3. Check the installation.
 
 ```sql
--- Vérifier les tables créées
-SELECT TABLE_NAME 
-FROM INFORMATION_SCHEMA.TABLES 
-WHERE TABLE_SCHEMA = 'CashFlowForecast';  -- Adapter selon SGBD
+-- List the created tables (adapt the schema name to your engine)
+SELECT TABLE_NAME
+FROM INFORMATION_SCHEMA.TABLES
+WHERE TABLE_SCHEMA = 'CashFlowForecast';
 
--- Vérifier les données d'exemple
+-- Check the sample data
 SELECT * FROM users;
 SELECT * FROM companies;
 ```
 
-## 💼 Utilisation
+## Usage
 
-### Scénario d'Usage Type
+The examples below use MySQL syntax.
 
-#### 1. Configuration Initiale
+### 1. Initial setup
 
 ```sql
--- Créer une entreprise
 INSERT INTO companies (name, legal_name, currency)
-VALUES ('Ma Société', 'Ma Société SAS', 'EUR');
+VALUES ('My Company', 'My Company Ltd', 'EUR');
 
--- Ajouter un compte bancaire
 INSERT INTO bank_accounts (company_id, account_name, account_number, current_balance)
-VALUES (1, 'Compte Principal', 'FR76XXXX', 50000.00);
+VALUES (1, 'Main account', 'FR76XXXX', 50000.00);
 ```
 
-#### 2. Import de Données Historiques
+### 2. Import historical data
 
 ```sql
--- Importer les clients
 INSERT INTO third_parties (company_id, name, type, payment_terms_days)
-VALUES 
-    (1, 'Client A', 'customer', 30),
-    (1, 'Client B', 'customer', 45),
-    (1, 'Fournisseur X', 'supplier', 30);
+VALUES
+    (1, 'Customer A', 'customer', 30),
+    (1, 'Customer B', 'customer', 45),
+    (1, 'Supplier X', 'supplier', 30);
 
--- Importer les factures
-INSERT INTO invoices (company_id, third_party_id, invoice_number, 
+INSERT INTO invoices (company_id, third_party_id, invoice_number,
                       invoice_type, invoice_date, due_date, total_amount)
-VALUES 
+VALUES
     (1, 1, 'FA-2024-001', 'customer_invoice', '2024-01-15', '2024-02-14', 5000.00),
     (1, 2, 'FA-2024-002', 'customer_invoice', '2024-01-20', '2024-03-05', 8000.00);
 ```
 
-#### 3. Analyse des Patterns
+### 3. Analyze payment patterns
 
 ```sql
--- Calculer les patterns de paiement pour un client
-INSERT INTO payment_behavior_patterns 
+INSERT INTO payment_behavior_patterns
     (third_party_id, company_id, pattern_type, period_start, period_end,
      average_delay_days, on_time_payment_rate, confidence_score)
-SELECT 
+SELECT
     tp.third_party_id,
     tp.company_id,
     'payment_delay',
@@ -306,7 +232,7 @@ SELECT
     CURDATE(),
     AVG(DATEDIFF(t.transaction_date, i.due_date)),
     SUM(CASE WHEN t.transaction_date <= i.due_date THEN 1 ELSE 0 END) / COUNT(*),
-    CASE 
+    CASE
         WHEN COUNT(*) >= 10 THEN 0.9
         WHEN COUNT(*) >= 5 THEN 0.7
         ELSE 0.5
@@ -318,53 +244,27 @@ WHERE tp.third_party_id = 1
 GROUP BY tp.third_party_id, tp.company_id;
 ```
 
-#### 4. Générer des Prévisions
+### 4. Review results
 
 ```sql
--- Créer une prévision pour les 30 prochains jours
-INSERT INTO forecasts 
-    (company_id, account_id, forecast_date, scenario_type,
-     predicted_balance, predicted_inflow, predicted_outflow, confidence_level)
-SELECT 
-    1,
-    1,
-    DATE_ADD(CURDATE(), INTERVAL seq DAY),
-    'realistic',
-    -- Logique de calcul du solde prévu
-    50000 + (seq * 1000),  -- Simplifié pour l'exemple
-    5000,
-    3000,
-    0.85
-FROM (SELECT 1 AS seq UNION SELECT 7 UNION SELECT 14 UNION SELECT 30) AS dates;
-```
-
-#### 5. Consulter les Analyses
-
-```sql
--- Vue d'ensemble de la trésorerie
+-- Treasury overview
 SELECT * FROM v_account_summary;
 
--- Factures en retard
-SELECT * FROM v_outstanding_invoices 
+-- Overdue invoices
+SELECT * FROM v_outstanding_invoices
 WHERE payment_status = 'overdue';
 
--- Performance des prévisions passées
-SELECT 
-    forecast_date,
-    predicted_balance,
-    actual_balance,
-    variance_percentage
+-- Accuracy of past forecasts
+SELECT forecast_date, predicted_balance, actual_balance, variance_percentage
 FROM v_forecast_accuracy
 ORDER BY forecast_date DESC
 LIMIT 10;
 ```
 
-### Requêtes Analytiques Avancées
-
-#### Analyse DSO (Days Sales Outstanding)
+### Days Sales Outstanding (DSO) analysis
 
 ```sql
-SELECT 
+SELECT
     YEAR(i.invoice_date) AS year,
     MONTH(i.invoice_date) AS month,
     AVG(DATEDIFF(t.transaction_date, i.invoice_date)) AS avg_collection_days,
@@ -378,187 +278,126 @@ GROUP BY YEAR(i.invoice_date), MONTH(i.invoice_date)
 ORDER BY year DESC, month DESC;
 ```
 
-#### Top Clients par Retard de Paiement
+## Analysis methodology
 
-```sql
-SELECT 
-    tp.name,
-    COUNT(DISTINCT i.invoice_id) AS invoice_count,
-    AVG(pbp.average_delay_days) AS avg_delay,
-    tp.reliability_score,
-    SUM(i.total_amount - i.paid_amount) AS outstanding_amount
-FROM third_parties tp
-JOIN invoices i ON tp.third_party_id = i.third_party_id
-LEFT JOIN payment_behavior_patterns pbp ON tp.third_party_id = pbp.third_party_id
-WHERE tp.type IN ('customer', 'both')
-    AND i.status != 'paid'
-GROUP BY tp.third_party_id, tp.name, tp.reliability_score
-ORDER BY avg_delay DESC
-LIMIT 10;
+### Average payment delay
+
+```text
+average_delay = sum(payment_date - due_date) / number_of_transactions
 ```
 
-## 🧮 Méthodologie d'Analyse
+- Below 0: early payments
+- 0 to 5 days: excellent payer
+- 5 to 15 days: good payer
+- 15 to 30 days: moderate delays
+- Above 30 days: significant delays
 
-### Calcul des Patterns Comportementaux
+### Reliability score
 
-#### 1. Délai de Paiement Moyen
-
-```
-average_delay = Σ(date_paiement - date_échéance) / nombre_transactions
-```
-
-**Interprétation**:
-- < 0 : Paiements anticipés
-- 0-5 : Excellent payeur
-- 5-15 : Bon payeur
-- 15-30 : Retards modérés
-- \> 30 : Retards significatifs
-
-#### 2. Score de Fiabilité
-
-```
-reliability_score = (paiements_à_temps / total_paiements) × 
-                    (1 - écart_type_délai / 30) × 
-                    min(1, nombre_transactions / 10)
+```text
+reliability_score = (on_time_payments / total_payments)
+                    x (1 - delay_standard_deviation / 30)
+                    x min(1, number_of_transactions / 10)
 ```
 
-**Composantes**:
-- Taux de ponctualité (0-1)
-- Régularité (pénalise forte variance)
-- Maturité (ajusté selon historique)
+The score combines punctuality (0 to 1), regularity (penalizes high variance) and maturity (adjusted by the length of the history).
 
-#### 3. Facteur de Saisonnalité
+### Seasonality factor
 
-```
-seasonal_factor = moyenne_période / moyenne_globale
+```text
+seasonal_factor = period_average / overall_average
 ```
 
-**Application**:
-- > 1.2 : Période haute
-- 0.8-1.2 : Période normale
-- < 0.8 : Période basse
+A factor of 1.2 or more marks a high period, between 0.8 and 1.2 a normal period and below 0.8 a low period.
 
-### Génération des Prévisions
+### Forecast generation
 
-#### Formule de Base
+Base formula:
 
-```
-prévision(t) = solde_actuel + 
-               Σ(encaissements_prévus) - 
-               Σ(décaissements_prévus)
+```text
+forecast(t) = current_balance + sum(expected_inflows) - sum(expected_outflows)
 ```
 
-#### Avec Ajustement Comportemental
+With behavioral adjustment:
 
-```
-encaissement_prévu = montant_facture × 
-                     (1 + délai_moyen_client / 30) × 
-                     facteur_saisonnier × 
-                     reliability_score
-```
-
-#### Niveau de Confiance
-
-```
-confidence_level = min(
-    0.95,
-    reliability_score × 
-    (1 - variance_historique / moyenne) × 
-    (nombre_patterns / 100)
-)
+```text
+expected_inflow = invoice_amount
+                  x (1 + average_customer_delay / 30)
+                  x seasonal_factor
+                  x reliability_score
 ```
 
-## 🛣️ Roadmap
+Confidence level:
 
-### Phase 1 : MVP (Complétée) ✅
-- [x] Modèle de données complet
-- [x] Scripts SQL multi-SGBD
-- [x] Documentation technique
-- [x] Requêtes analytiques de base
+```text
+confidence_level = min(0.95,
+                       reliability_score
+                       x (1 - historical_variance / mean)
+                       x (number_of_patterns / 100))
+```
 
-### Phase 2 : Backend (En cours) 🔄
-- [ ] API REST en Node.js/Python
-- [ ] Endpoints CRUD pour toutes les entités
-- [ ] Moteur de calcul des patterns
-- [ ] Algorithme de prévision
-- [ ] Système d'alertes
+## Roadmap
 
-### Phase 3 : Frontend (Planifiée) 📅
-- [ ] Dashboard interactif
-- [ ] Graphiques de trésorerie
-- [ ] Interface de gestion des ajustements
-- [ ] Module de reporting
+### Phase 1: MVP (done)
 
-### Phase 4 : Intelligence (Futur) 🚀
-- [ ] Machine Learning pour prévisions
-- [ ] Détection d'anomalies avancée
-- [ ] Recommandations automatiques
-- [ ] Intégration API bancaires
+- [x] Complete data model
+- [x] Multi-engine SQL scripts
+- [x] Technical documentation
+- [x] Basic analytical queries
 
-### Phase 5 : Entreprise (Vision) 🌟
+### Phase 2: Backend (in progress)
+
+- [ ] REST API in Node.js or Python
+- [ ] CRUD endpoints for all entities
+- [ ] Pattern calculation engine
+- [ ] Forecasting algorithm
+- [ ] Alert system
+
+### Phase 3: Frontend (planned)
+
+- [ ] Interactive dashboard
+- [ ] Treasury charts
+- [ ] Adjustment management interface
+- [ ] Reporting module
+
+### Phase 4: Intelligence (future)
+
+- [ ] Machine learning forecasts
+- [ ] Advanced anomaly detection
+- [ ] Automatic recommendations
+- [ ] Bank API integration
+
+### Phase 5: Enterprise (vision)
+
 - [ ] Multi-tenant SaaS
-- [ ] Connecteurs ERP (SAP, Oracle)
-- [ ] Mobile app (iOS/Android)
-- [ ] BI intégré (PowerBI/Tableau)
+- [ ] ERP connectors (SAP, Oracle)
+- [ ] Mobile app
+- [ ] Integrated BI (Power BI, Tableau)
 
-## 📊 Métriques de Performance
+## Target metrics
 
-### Objectifs Mesurables
+These are design targets for a future implementation, not measured results.
 
-| Métrique | Baseline | Target | Impact |
-|----------|----------|--------|---------|
-| Précision prévisions J+30 | 45% | 85% | +40% |
-| Temps d'analyse mensuelle | 8h | 30min | -94% |
-| Incidents de découvert | 4/an | 1/an | -75% |
-| Délai d'alerte | 48h | temps réel | -100% |
+| Metric | Baseline | Target |
+|---|---|---|
+| 30-day forecast accuracy | 45% | 85% |
+| Monthly analysis time | 8 hours | 30 minutes |
+| Overdraft incidents | 4 per year | 1 per year |
+| Alert delay | 48 hours | Real time |
 
-### KPIs Suivis
+## Contributing
 
-- **Variance moyenne** : Écart absolu entre prévu et réalisé
-- **Taux de couverture** : % de flux correctement anticipés
-- **Réactivité** : Délai entre événement et alerte
-- **Adoption** : Nombre de décisions basées sur prévisions
+1. Fork the project.
+2. Create a feature branch.
+3. Commit your changes.
+4. Push the branch and open a pull request.
 
-## 🤝 Contribution
+Standards: documented code, unit tests for new features, SQL naming and indentation conventions, and updated documentation. Contributions are welcome on bug fixes, documentation, test datasets, interface mockups and CI/CD or Docker setup.
 
-Les contributions sont bienvenues ! Voici comment participer:
+## License
 
-### Guide de Contribution
+Released under the MIT license.
 
-1. **Fork** le projet
-2. Créer une **branche** (`git checkout -b feature/AmazingFeature`)
-3. **Commit** les changements (`git commit -m 'Add AmazingFeature'`)
-4. **Push** vers la branche (`git push origin feature/AmazingFeature`)
-5. Ouvrir une **Pull Request**
+## Author
 
-### Standards
-
-- Code documenté et commenté
-- Tests unitaires pour nouvelles fonctionnalités
-- Respect des conventions SQL (nommage, indentation)
-- Documentation mise à jour
-
-### Domaines d'Amélioration
-
-- 🐛 **Bugs** : Corrections et optimisations
-- 📚 **Documentation** : Tutoriels, exemples
-- 🧪 **Tests** : Jeux de données, cas limites
-- 🎨 **UX** : Maquettes interface
-- 🔧 **DevOps** : CI/CD, Docker
-
-## 📄 License
-
-Ce projet est sous licence MIT - voir le fichier [LICENSE](LICENSE) pour détails.
-
-## 👤 Auteur
-
-Développé dans le cadre d'un portfolio de démonstration de compétences en:
-- Architecture de bases de données
-- Modélisation analytique
-- Systèmes de prévision
-- Data engineering
-
-<div align="center">
-Made with ❤️ and ☕ - Jean Narivelo
-
-</div>
+Jean Narivelo - [LinkedIn](https://www.linkedin.com/in/jnarivelo/)
